@@ -18,4 +18,8 @@ int read_move(int *r1, int *c1, int *r2, int *c2);
  * Checking that it is 1 or 2 is done in main.c. */
 int read_mode(int *mode);
 
+/* Sprint 3. Reads one line into buf (at most size-1 characters) and removes
+ * the '\n'. INPUT_OK or INPUT_EOF. Used to read the host's IP. */
+int read_line(char *buf, int size);
+
 #endif
