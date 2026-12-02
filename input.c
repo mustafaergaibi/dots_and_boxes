@@ -29,3 +29,22 @@ int read_move(int *r1, int *c1, int *r2, int *c2) {
         return INPUT_OK;
     return INPUT_BAD;
 }
+
+int read_mode(int *mode) {
+    char line[LINE_MAX_LEN];
+    char extra;
+
+    if (fgets(line, sizeof line, stdin) == NULL)
+        return INPUT_EOF;
+
+    size_t len = strlen(line);
+    if (len == sizeof line - 1 && line[len - 1] != '\n') {
+        discard_rest_of_line();
+        return INPUT_BAD;
+    }
+
+    /* exactly one number: a second token such as "1 x" or "1abc" is rejected */
+    if (sscanf(line, "%d %c", mode, &extra) == 1)
+        return INPUT_OK;
+    return INPUT_BAD;
+}
