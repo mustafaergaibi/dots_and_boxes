@@ -4,11 +4,7 @@ LDFLAGS = -pthread
 
 OBJS = main.o game.o board.o display.o input.o bot.o net.o netgame.o mailbox.o
 
-# test_bot is only built once tests/test_bot.c exists (Mustafa's part)
-TESTS = test_board test_mailbox
-ifneq ($(wildcard tests/test_bot.c),)
-TESTS += test_bot
-endif
+TESTS = test_board test_bot test_mailbox
 
 .PHONY: all test clean
 
