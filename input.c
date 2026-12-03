@@ -48,3 +48,15 @@ int read_mode(int *mode) {
         return INPUT_OK;
     return INPUT_BAD;
 }
+
+int read_line(char *buf, int size) {
+    if (fgets(buf, size, stdin) == NULL)
+        return INPUT_EOF;
+
+    size_t len = strlen(buf);
+    if (len > 0 && buf[len - 1] == '\n')
+        buf[len - 1] = '\0';
+    else if (len == (size_t)size - 1)     /* line did not fit: drop the rest of it */
+        discard_rest_of_line();
+    return INPUT_OK;
+}

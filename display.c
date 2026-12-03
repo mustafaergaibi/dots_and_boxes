@@ -80,10 +80,36 @@ void display_winner(const Board *b, char winner) {
 void display_menu(void) {
     printf("1) Two players\n");
     printf("2) Play against the bot\n");
+    printf("3) Play over the network\n");
     printf("Choose a mode: ");
     fflush(stdout);   /* no newline after the question */
 }
 
 void display_bot_move(char player, int r1, int c1, int r2, int c2) {
     printf("Bot (%c) plays: %d %d %d %d\n", player, r1, c1, r2, c2);
+}
+
+void display_network_menu(void) {
+    printf("1) Host\n");
+    printf("2) Join\n");
+    printf("Choose: ");
+    fflush(stdout);
+}
+
+void display_ask_ip(void) {
+    printf("Enter the host IP address: ");
+    fflush(stdout);
+}
+
+void display_waiting(void) {
+    printf("Waiting for player B...\n");
+    fflush(stdout);   /* must appear before accept() blocks */
+}
+
+void display_disconnected(void) {
+    printf("Opponent disconnected.\n");
+}
+
+void display_network_error(void) {
+    printf("Could not start the network game.\n");
 }
