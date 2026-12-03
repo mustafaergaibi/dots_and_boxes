@@ -11,4 +11,11 @@
  * Range/adjacency checks are NOT done here; board_is_valid_move does those. */
 int read_move(int *r1, int *c1, int *r2, int *c2);
 
+/* ---- Added by Ramez in input.c ---- */
+
+/* Reads one line (fgets + sscanf) holding one number.
+ * INPUT_OK: *mode is set. INPUT_BAD: not a number. INPUT_EOF: end of input.
+ * Checking that it is 1 or 2 is done in main.c. */
+int read_mode(int *mode);
+
 #endif

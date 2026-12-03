@@ -76,3 +76,14 @@ void display_winner(const Board *b, char winner) {
     else
         printf("Player %c wins!\n", winner);
 }
+
+void display_menu(void) {
+    printf("1) Two players\n");
+    printf("2) Play against the bot\n");
+    printf("Choose a mode: ");
+    fflush(stdout);   /* no newline after the question */
+}
+
+void display_bot_move(char player, int r1, int c1, int r2, int c2) {
+    printf("Bot (%c) plays: %d %d %d %d\n", player, r1, c1, r2, c2);
+}
