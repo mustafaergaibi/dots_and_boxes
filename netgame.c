@@ -1,5 +1,4 @@
-/* PLACEHOLDER implementation of netgame.h so the menu and mailbox can be tested.
- * Mustafa's real netgame.c replaces this file. */
+/* Network game loop (Sprint 3): my moves come from the keyboard, the opponent's from the mailbox. */
 #include <pthread.h>
 #include "netgame.h"
 #include "board.h"

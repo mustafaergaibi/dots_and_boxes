@@ -51,6 +51,10 @@ int board_box_complete(const Board *b, int r, int c) {
     return b->h[r][c] && b->h[r + 1][c] && b->v[r][c] && b->v[r][c + 1];
 }
 
+int board_box_sides(const Board *b, int r, int c) {
+    return b->h[r][c] + b->h[r + 1][c] + b->v[r][c] + b->v[r][c + 1];
+}
+
 /* Gives box (r,c) to player if it is complete and still unclaimed. */
 static int try_claim(Board *b, int r, int c, char player) {
     if (r < 0 || r >= BOX_ROWS || c < 0 || c >= BOX_COLS)

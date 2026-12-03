@@ -31,6 +31,10 @@ int board_apply_move(Board *b, int r1, int c1, int r2, int c2, char player);
 /* 1 if box (r,c) has all four sides drawn. */
 int board_box_complete(const Board *b, int r, int c);
 
+/* ---- Added by Mustafa in board.c ---- */
+/* Number of drawn sides (0-4) of box (r,c). */
+int board_box_sides(const Board *b, int r, int c);
+
 /* 1 when every box has been claimed. */
 int board_game_over(const Board *b);
 
