@@ -1,5 +1,4 @@
-/* PLACEHOLDER implementation of net.h so the menu and mailbox can be tested.
- * Mustafa's real net.c replaces this file. */
+/* Sockets for network play (Sprint 3): host, join, send and receive one move per line. */
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <stdio.h>

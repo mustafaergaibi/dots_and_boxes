@@ -2,3 +2,5 @@
 *.o
 dots
 test_board
+test_bot
+test_mailbox
